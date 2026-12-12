@@ -59,7 +59,7 @@
             color: #10b981;
         }
 
-        /* بخش معرفی (Hero) با پس‌زمینه واضح‌تر کندل و چارت */
+        /* بخش معرفی (Hero) */
         .hero {
             display: flex;
             flex-direction: column;
@@ -70,17 +70,20 @@
             padding: 60px 20px;
             position: relative;
             
-            /* اینجا لایه تیره را کم‌رنگ‌تر کردم (از 0.85 به 0.5) تا چارت دیده شود */
+            /* حذف خطوط شطرنجی و نگه داشتن فقط کندل‌ها و خط روند */
             background: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.7)), 
-                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="none"><rect width="100%" height="100%" fill="%230f172a" /><g stroke="%23334155" stroke-width="1.5"><path d="M0 100 H1000 M0 200 H1000 M0 300 H1000 M0 400 H1000 M0 500 H1000"/><path d="M100 0 V600 M200 0 V600 M300 0 V600 M400 0 V600 M500 0 V600 M600 0 V600 M700 0 V600 M800 0 V600 M900 0 V600"/></g><g fill="%2310b981" opacity="0.6"><rect x="150" y="350" width="12" height="50"/><rect x="250" y="280" width="12" height="90"/><rect x="350" y="220" width="12" height="140"/><rect x="450" y="180" width="12" height="80"/><rect x="550" y="120" width="12" height="120"/></g><g fill="%23ef4444" opacity="0.6"><rect x="200" y="400" width="12" height="40"/><rect x="300" y="340" width="12" height="30"/><rect x="400" y="260" width="12" height="70"/><rect x="500" y="200" width="12" height="50"/></g><path d="M0 450 Q 150 450, 200 350 T 400 250 T 600 150 T 800 100 T 1000 50" fill="none" stroke="%2310b981" stroke-width="4" opacity="0.8"/></svg>');
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="none"><rect width="100%" height="100%" fill="%230f172a" /><g fill="%2310b981" opacity="0.6"><rect x="150" y="350" width="12" height="50"/><rect x="250" y="280" width="12" height="90"/><rect x="350" y="220" width="12" height="140"/><rect x="450" y="180" width="12" height="80"/><rect x="550" y="120" width="12" height="120"/></g><g fill="%23ef4444" opacity="0.6"><rect x="200" y="400" width="12" height="40"/><rect x="300" y="340" width="12" height="30"/><rect x="400" y="260" width="12" height="70"/><rect x="500" y="200" width="12" height="50"/></g><path d="M0 450 Q 150 450, 200 350 T 400 250 T 600 150 T 800 100 T 1000 50" fill="none" stroke="%2310b981" stroke-width="4" opacity="0.8"/></svg>');
             background-size: cover;
             background-position: center;
         }
 
+        /* افزایش وضوح و خوانایی فونت‌ها */
         .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* سایه به متن دادم تا روی چارت بهتر خوانده شود */
+            font-size: 2.8rem;
+            font-weight: 800; /* ضخیم‌تر کردن فونت */
+            color: #ffffff; /* سفید خالص */
+            margin-bottom: 15px;
+            text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.9), 0px 0px 5px rgba(0,0,0,0.5); /* سایه قوی برای جداسازی از پس‌زمینه */
         }
 
         .hero h1 span {
@@ -88,11 +91,12 @@
         }
 
         .hero p {
-            font-size: 1.2rem;
-            color: #e2e8f0; /* رنگ متن را کمی روشن‌تر کردم */
+            font-size: 1.3rem;
+            font-weight: 600; /* ضخیم‌تر کردن متن */
+            color: #f1f5f9; /* رنگ خیلی روشن */
             max-width: 800px;
-            margin-bottom: 30px;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            margin-bottom: 35px;
+            text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.9); /* سایه برای خوانایی بهتر */
         }
 
         .btn {
@@ -104,6 +108,7 @@
             font-size: 1.1rem;
             transition: background-color 0.3s, transform 0.3s;
             z-index: 2;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
         }
 
         .btn:hover {
