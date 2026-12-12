@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سعید مقدم | برنامه‌نویس بازارهای مالی</title>
+    
+    <!-- فونت فارسی وزیرمتن -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* تنظیمات کلی */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* رنگ پس‌زمینه تیره */
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* هدر و منو */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #10b981; /* رنگ سبز مالی */
+        }
+
+        nav a {
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #10b981;
+        }
+
+        /* بخش معرفی (Hero) */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 70vh;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #10b981;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: #10b981;
+            color: #0f172a;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        /* بخش خدمات */
+        .services {
+            padding: 60px 5%;
+            text-align: center;
+            background-color: #1e293b;
+        }
+
+        .services h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background-color: #0f172a;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #10b981;
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* بخش تماس */
+        .contact {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #1e293b;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 1px solid #334155;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .contact-box:hover {
+            background-color: #10b981;
+            color: #0f172a;
+        }
+
+        .contact-box:hover i {
+            color: #0f172a;
+        }
+
+        .contact-box i {
+            color: #10b981;
+            font-size: 1.5rem;
+        }
+
+        /* فوتر */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0f172a;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر سایت -->
+    <header>
+        <div class="logo">سعید مقدم</div>
+        <nav>
+            <a href="#services">خدمات</a>
+            <a href="#contact">تماس با من</a>
+        </nav>
+    </header>
+
+    <!-- بخش معرفی -->
+    <section class="hero">
+        <h1>سعید مقدم | <span>برنامه‌نویس بازارهای مالی</span></h1>
+        <p>معامله‌گر بازارهای مالی و متخصص در طراحی و ساخت اندیکاتورها و اکسپرت‌های مالی (MQL4, MQL5, Pine Script).</p>
+        <a href="#contact" class="btn">شروع همکاری</a>
+    </section>
+
+    <!-- بخش خدمات -->
+    <section class="services" id="services">
+        <h2>خدمات من</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-robot"></i>
+                <h3>ساخت اکسپرت (ربات معامله‌گر)</h3>
+                <p>طراحی ربات‌های معاملاتی هوشمند برای متاتریدر ۴ و ۵ با قابلیت مدیریت ریسک و بک‌تست دقیق.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>طراحی اندیکاتور اختصاصی</h3>
+                <p>ساخت اندیکاتورهای سفارشی در تریدینگ‌ویو (Pine Script) و متاتریدر بر اساس استراتژی‌های معاملاتی شما.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-brain"></i>
+                <h3>استراتژی و مشاوره</h3>
+                <p>تبدیل ایده‌های معاملاتی به کدهای اجرایی و بهینه‌سازی استراتژی‌ها برای عملکرد بهتر در بازار.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش تماس -->
+    <section class="contact" id="contact">
+        <h2>راه‌های ارتباطی</h2>
+        <p>برای سفارش پروژه یا مشاوره فنی می‌توانید از طریق راه‌های زیر با من در ارتباط باشید.</p>
+        
+        <div class="contact-methods">
+            <!-- لینک تماس تلفنی -->
+            <a href="tel:09021211388" class="contact-box">
+                <i class="fa-solid fa-phone"></i>
+                <span>۰۹۰۲۱۲۱۱۳۸۸</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <p>تمامی حقوق برای سعید مقدم محفوظ است &copy; 2024</p>
+    </footer>
+
+</body>
+</html>
