@@ -66,7 +66,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            min-height: 70vh;
+            min-height: 85vh; /* ارتفاع را کمی بیشتر کردم تا پس‌زمینه بهتر دیده شود */
             padding: 60px 20px;
             position: relative;
             /* این خط، پس‌زمینه چارت را با یک لایه تاریک روی آن قرار می‌دهد تا متن خوانا بماند */
@@ -106,23 +106,6 @@
         .btn:hover {
             background-color: #059669;
             transform: translateY(-2px);
-        }
-
-        /* بخش چارت زنده */
-        .chart-section {
-            padding: 40px 5%;
-            background-color: #0f172a;
-            text-align: center;
-        }
-        
-        .chart-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background-color: #1e293b;
-            border-radius: 12px;
-            border: 1px solid #334155;
-            padding: 10px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
         }
 
         /* بخش خدمات */
@@ -242,27 +225,16 @@
     <header>
         <div class="logo">سعید مقدم</div>
         <nav>
-            <a href="#chart">چارت بازار</a>
             <a href="#services">خدمات</a>
             <a href="#contact">تماس با من</a>
         </nav>
     </header>
 
-    <!-- بخش معرفی با پس‌زمینه چارت -->
+    <!-- بخش معرفی با پس‌زمینه کندل -->
     <section class="hero">
         <h1>سعید مقدم | <span>برنامه‌نویس و تحلیلگر بازارهای مالی</span></h1>
         <p>معامله‌گر بازارهای مالی، متخصص در طراحی اکسپرت‌ها، اندیکاتورهای اختصاصی و استفاده از ابزارهای هوش مصنوعی (AI) در تحلیل و ترید.</p>
         <a href="#contact" class="btn">شروع همکاری</a>
-    </section>
-
-    <!-- بخش چارت زنده -->
-    <section class="chart-section" id="chart">
-        <div class="chart-container">
-            <!-- ویجت چارت تریدینگ ویو -->
-            <div class="tradingview-widget-container" style="height:500px; width:100%;">
-                <div id="tradingview_advanced_chart"></div>
-            </div>
-        </div>
     </section>
 
     <!-- بخش خدمات -->
@@ -314,28 +286,6 @@
     <footer>
         <p>تمامی حقوق برای سعید مقدم محفوظ است &copy; 2024</p>
     </footer>
-
-    <!-- اسکریپت چارت تریدینگ ویو -->
-    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-    <script type="text/javascript">
-    new TradingView.widget(
-    {
-        "autosize": true,
-        "symbol": "FX:EURUSD",
-        "interval": "60",
-        "timezone": "Asia/Tehran",
-        "theme": "dark",
-        "style": "1",
-        "locale": "fa_IR",
-        "toolbar_bg": "#f1f3f6",
-        "enable_publishing": false,
-        "withdateranges": true,
-        "hide_side_toolbar": false,
-        "allow_symbol_change": true,
-        "container_id": "tradingview_advanced_chart"
-    }
-    );
-    </script>
 
 </body>
 </html>
