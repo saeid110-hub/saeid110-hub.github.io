@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سعید مقدم | برنامه‌نویس بازارهای مالی</title>
+    <title>سعید مقدم | برنامه‌نویس بازارهای مالی و تحلیلگر</title>
     
     <!-- فونت فارسی وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
@@ -59,7 +59,7 @@
             color: #10b981;
         }
 
-        /* بخش معرفی (Hero) */
+        /* بخش معرفی (Hero) با پس‌زمینه کندل و چارت */
         .hero {
             display: flex;
             flex-direction: column;
@@ -67,8 +67,13 @@
             align-items: center;
             text-align: center;
             min-height: 70vh;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 60px 20px;
+            position: relative;
+            /* این خط، پس‌زمینه چارت را با یک لایه تاریک روی آن قرار می‌دهد تا متن خوانا بماند */
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="none"><rect width="100%" height="100%" fill="%230f172a" /><g stroke="%231e293b" stroke-width="1"><path d="M0 100 H1000 M0 200 H1000 M0 300 H1000 M0 400 H1000 M0 500 H1000"/><path d="M100 0 V600 M200 0 V600 M300 0 V600 M400 0 V600 M500 0 V600 M600 0 V600 M700 0 V600 M800 0 V600 M900 0 V600"/></g><g fill="%2310b981" opacity="0.2"><rect x="150" y="350" width="12" height="50"/><rect x="250" y="280" width="12" height="90"/><rect x="350" y="220" width="12" height="140"/><rect x="450" y="180" width="12" height="80"/><rect x="550" y="120" width="12" height="120"/></g><g fill="%23ef4444" opacity="0.2"><rect x="200" y="400" width="12" height="40"/><rect x="300" y="340" width="12" height="30"/><rect x="400" y="260" width="12" height="70"/><rect x="500" y="200" width="12" height="50"/></g><path d="M0 450 Q 150 450, 200 350 T 400 250 T 600 150 T 800 100 T 1000 50" fill="none" stroke="%2310b981" stroke-width="3" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
         }
 
         .hero h1 {
@@ -83,7 +88,7 @@
         .hero p {
             font-size: 1.2rem;
             color: #94a3b8;
-            max-width: 700px;
+            max-width: 800px;
             margin-bottom: 30px;
         }
 
@@ -95,11 +100,29 @@
             font-weight: bold;
             font-size: 1.1rem;
             transition: background-color 0.3s, transform 0.3s;
+            z-index: 2;
         }
 
         .btn:hover {
             background-color: #059669;
             transform: translateY(-2px);
+        }
+
+        /* بخش چارت زنده */
+        .chart-section {
+            padding: 40px 5%;
+            background-color: #0f172a;
+            text-align: center;
+        }
+        
+        .chart-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #1e293b;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            padding: 10px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
         }
 
         /* بخش خدمات */
@@ -118,11 +141,13 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .service-card {
             background-color: #0f172a;
-            padding: 30px;
+            padding: 30px 20px;
             border-radius: 12px;
             border: 1px solid #334155;
             transition: transform 0.3s, border-color 0.3s;
@@ -141,7 +166,7 @@
 
         .service-card h3 {
             margin-bottom: 15px;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
         }
 
         .service-card p {
@@ -153,6 +178,7 @@
         .contact {
             padding: 60px 5%;
             text-align: center;
+            background-color: #0f172a;
         }
 
         .contact h2 {
@@ -216,47 +242,67 @@
     <header>
         <div class="logo">سعید مقدم</div>
         <nav>
+            <a href="#chart">چارت بازار</a>
             <a href="#services">خدمات</a>
             <a href="#contact">تماس با من</a>
         </nav>
     </header>
 
-    <!-- بخش معرفی -->
+    <!-- بخش معرفی با پس‌زمینه چارت -->
     <section class="hero">
-        <h1>سعید مقدم | <span>برنامه‌نویس بازارهای مالی</span></h1>
-        <p>معامله‌گر بازارهای مالی و متخصص در طراحی و ساخت اندیکاتورها و اکسپرت‌های مالی (MQL4, MQL5, Pine Script).</p>
+        <h1>سعید مقدم | <span>برنامه‌نویس و تحلیلگر بازارهای مالی</span></h1>
+        <p>معامله‌گر بازارهای مالی، متخصص در طراحی اکسپرت‌ها، اندیکاتورهای اختصاصی و استفاده از ابزارهای هوش مصنوعی (AI) در تحلیل و ترید.</p>
         <a href="#contact" class="btn">شروع همکاری</a>
+    </section>
+
+    <!-- بخش چارت زنده -->
+    <section class="chart-section" id="chart">
+        <div class="chart-container">
+            <!-- ویجت چارت تریدینگ ویو -->
+            <div class="tradingview-widget-container" style="height:500px; width:100%;">
+                <div id="tradingview_advanced_chart"></div>
+            </div>
+        </div>
     </section>
 
     <!-- بخش خدمات -->
     <section class="services" id="services">
         <h2>خدمات من</h2>
         <div class="services-grid">
+            
             <div class="service-card">
                 <i class="fa-solid fa-robot"></i>
                 <h3>ساخت اکسپرت (ربات معامله‌گر)</h3>
-                <p>طراحی ربات‌های معاملاتی هوشمند برای متاتریدر ۴ و ۵ با قابلیت مدیریت ریسک و بک‌تست دقیق.</p>
+                <p>طراحی ربات‌های معاملاتی هوشمند برای متاتریدر ۴ و ۵ با قابلیت مدیریت ریسک خودکار.</p>
             </div>
+
             <div class="service-card">
                 <i class="fa-solid fa-chart-line"></i>
                 <h3>طراحی اندیکاتور اختصاصی</h3>
-                <p>ساخت اندیکاتورهای سفارشی در تریدینگ‌ویو (Pine Script) و متاتریدر بر اساس استراتژی‌های معاملاتی شما.</p>
+                <p>ساخت اندیکاتورهای سفارشی در تریدینگ‌ویو (Pine Script) و متاتریدر بر اساس استراتژی‌های شما.</p>
             </div>
+
             <div class="service-card">
                 <i class="fa-solid fa-brain"></i>
-                <h3>استراتژی و مشاوره</h3>
-                <p>تبدیل ایده‌های معاملاتی به کدهای اجرایی و بهینه‌سازی استراتژی‌ها برای عملکرد بهتر در بازار.</p>
+                <h3>ابزارهای هوش مصنوعی (AI)</h3>
+                <p>استفاده از الگوریتم‌های یادگیری ماشین و هوش مصنوعی برای پیش‌بینی روندها و بهینه‌سازی استراتژی‌ها.</p>
             </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <h3>تحلیل تکنیکال و ترید</h3>
+                <p>تحلیل دقیق بازارهای مالی، شناسایی نقاط ورود و خروج و آموزش مدیریت سرمایه در ترید.</p>
+            </div>
+
         </div>
     </section>
 
     <!-- بخش تماس -->
     <section class="contact" id="contact">
         <h2>راه‌های ارتباطی</h2>
-        <p>برای سفارش پروژه یا مشاوره فنی می‌توانید از طریق راه‌های زیر با من در ارتباط باشید.</p>
+        <p>برای سفارش پروژه، مشاوره فنی یا تحلیل بازار می‌توانید با من در ارتباط باشید.</p>
         
         <div class="contact-methods">
-            <!-- لینک تماس تلفنی -->
             <a href="tel:09021211388" class="contact-box">
                 <i class="fa-solid fa-phone"></i>
                 <span>۰۹۰۲۱۲۱۱۳۸۸</span>
@@ -268,6 +314,28 @@
     <footer>
         <p>تمامی حقوق برای سعید مقدم محفوظ است &copy; 2024</p>
     </footer>
+
+    <!-- اسکریپت چارت تریدینگ ویو -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script type="text/javascript">
+    new TradingView.widget(
+    {
+        "autosize": true,
+        "symbol": "FX:EURUSD",
+        "interval": "60",
+        "timezone": "Asia/Tehran",
+        "theme": "dark",
+        "style": "1",
+        "locale": "fa_IR",
+        "toolbar_bg": "#f1f3f6",
+        "enable_publishing": false,
+        "withdateranges": true,
+        "hide_side_toolbar": false,
+        "allow_symbol_change": true,
+        "container_id": "tradingview_advanced_chart"
+    }
+    );
+    </script>
 
 </body>
 </html>
